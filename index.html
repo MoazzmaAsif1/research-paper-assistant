@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Research Paper Assistant</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 18px;
+      background: #f7f8fa;
+      color: #1f2937;
+    }
+    .card {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 22px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .row { display: flex; gap: 10px; margin-top: 8px; }
+    .row input { flex: 1; margin-top: 0; }
+    label { display: block; font-weight: bold; margin-top: 14px; }
+    .label-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .label-bar label { margin-top: 0; }
+    input, textarea {
+      width: 100%;
+      padding: 9px;
+      margin-top: 5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    textarea { height: 80px; }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.ai-btn { background: #0f766e; font-size: 12px; padding: 6px 10px; }
+    button.small-btn { background: #334155; font-size: 12px; padding: 5px 9px; margin-top: 6px; margin-right: 6px; }
+    button.secondary { background: #334155; margin-top: 14px; }
+    .paper-item {
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      background: #f8fafc;
+    }
+    .paper-item p { margin: 5px 0; font-size: 14px; }
+    .paper-link { font-size: 13px; color: #2563eb; text-decoration: none; margin-left: 6px; }
+    .paper-link:hover { text-decoration: underline; }
+
+    .paper-sheet {
+      font-family: "Times New Roman", Georgia, serif;
+      line-height: 1.55;
+      color: #111827;
+      padding: 12px 6px;
+    }
+    .paper-header {
+      text-align: center;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .paper-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0 0 6px 0;
+    }
+    .paper-author {
+      font-size: 15px;
+      font-style: italic;
+      margin: 0;
+    }
+    .paper-section-heading {
+      font-size: 15px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 16px 0 6px 0;
+    }
+    .paper-section-body {
+      margin: 0 0 10px 0;
+      text-align: justify;
+      white-space: pre-wrap;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; margin: 0; padding: 0; }
+      .card { box-shadow: none; padding: 0; margin: 0; }
+      .paper-sheet { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card no-print">
+    <h1>Research Paper Assistant</h1>
+    <label>Paper Title *</label>
+    <input type="text" id="title" placeholder="e.g., AI-Driven Research Assistance" />
+    <label>Author *</label>
+    <input type="text" id="author" placeholder="Enter author name" />
+  </div>
+
+  <div class="card no-print">
+    <h3>Academic Literature Search (OpenAlex)</h3>
+    <div class="row">
+      <input type="text" id="scholarQuery" placeholder="Enter topic or keywords (e.g., social media trends)" />
+      <button type="button" onclick="searchScholar()">Search Papers</button>
+    </div>
+    <div id="scholarResults"></div>
+  </div>
+
+  <div class="card no-print">
+    <h3>Paper Sections &amp; AI Writing Assistant</h3>
+    <form id="paperForm">
+      <div class="label-bar"><label>Abstract</label><button type="button" class="ai-btn" onclick="assistSection('abstract', 'Abstract')">AI Assist</button></div>
+      <textarea id="abstract" placeholder="Write your draft or click AI Assist to generate..."></textarea>
+
+      <div class="label-bar"><label>Introduction</label><button type="button" class="ai-btn" onclick="assistSection('introduction', 'Introduction')">AI Assist</button></div>
+      <textarea id="introduction" placeholder="Write your draft or click AI Assist to generate..."></textarea>
+
+      <div class="label-bar"><label>Literature Review</label><button type="button" class="ai-btn" onclick="assistSection('literature_review', 'Literature Review')">AI Assist</button></div>
+      <textarea id="literature_review" placeholder="Write your draft or click AI Assist to generate..."></textarea>
+
+      <div class="label-bar"><label>Methodology</label><button type="button" class="ai-btn" onclick="assistSection('methodology', 'Methodology')">AI Assist</button></div>
+      <textarea id="methodology" placeholder="Write your draft or click AI Assist to generate..."></textarea>
+
+      <div class="label-bar"><label>Results</label><button type="button" class="ai-btn" onclick="assistSection('results', 'Results')">AI Assist</button></div>
+      <textarea id="results" placeholder="Write your draft or click AI Assist to generate..."></textarea>
+
+      <div class="label-bar"><label>Conclusion</label><button type="button" class="ai-btn" onclick="assistSection('conclusion', 'Conclusion')">AI Assist</button></div>
+      <textarea id="conclusion" placeholder="Write your draft or click AI Assist to generate..."></textarea>
+
+      <div class="label-bar"><label>References</label></div>
+      <textarea id="references" placeholder="Added citations from search results will appear here..."></textarea>
+
+      <br />
+      <button type="submit" style="margin-top: 14px;">Generate Formatted Preview</button>
+    </form>
+  </div>
+
+  <div class="card" id="previewCard" style="display: none;">
+    <h2 class="no-print">Formatted Paper Preview</h2>
+    <div id="previewContent"></div>
+    <div class="no-print">
+      <button type="button" class="secondary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+
+    async function searchScholar() {
+      const q = document.getElementById("scholarQuery").value.trim();
+      const box = document.getElementById("scholarResults");
+      if (!q) return alert("Please enter a search topic first.");
+      box.innerHTML = "<p>Searching academic papers...</p>";
+
+      try {
+        const res = await fetch(`${API_BASE}/search-scholar?query=${encodeURIComponent(q)}&limit=5`);
+        const data = await res.json();
+
+        if (!res.ok) {
+          box.innerHTML = `<p style="color:#b91c1c;">Error: ${data.detail || "Search failed."}</p>`;
+          return;
+        }
+
+        if (!data.results || data.results.length === 0) {
+          box.innerHTML = "<p>No academic papers found for this query.</p>";
+          return;
+        }
+
+        box.innerHTML = "";
+        data.results.forEach((p) => {
+          const div = document.createElement("div");
+          div.className = "paper-item";
+          const refText = `${p.title}${p.publication_summary ? " — " + p.publication_summary : ""}${p.link ? " (" + p.link + ")" : ""}`;
+          div.innerHTML = `
+            <strong>${p.title}</strong>
+            <p>${p.publication_summary || ""}</p>
+            <p>${p.snippet || ""}</p>
+            <button type="button" class="small-btn">Add to References</button>
+            ${p.link ? `<a class="paper-link" href="${p.link}" target="_blank" rel="noopener noreferrer">Open Paper ↗</a>` : ""}
+          `;
+          div.querySelector("button").addEventListener("click", (btnEvent) => {
+            const refArea = document.getElementById("references");
+            refArea.value = refArea.value ? refArea.value + "\n" + refText : refText;
+            btnEvent.target.textContent = "Added ✓";
+            setTimeout(() => { btnEvent.target.textContent = "Add to References"; }, 1200);
+          });
+          box.appendChild(div);
+        });
+      } catch (err) {
+        box.innerHTML = `<p style="color:#b91c1c;">Unable to connect to the backend server. Ensure FastAPI is running.</p>`;
+      }
+    }
+
+    async function assistSection(fieldId, sectionName) {
+      const title = document.getElementById("title").value.trim();
+      const textarea = document.getElementById(fieldId);
+      const draftText = textarea.value;
+
+      textarea.value = "Generating academic draft...";
+      try {
+        const res = await fetch(`${API_BASE}/assist-section`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            paper_title: title,
+            section_name: sectionName,
+            draft_text: draftText
+          })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          textarea.value = draftText;
+          return alert("AI Error: " + (data.detail || "Generation failed."));
+        }
+        textarea.value = data.ai_output;
+      } catch (err) {
+        textarea.value = draftText;
+        alert("Unable to connect to the backend server. Ensure FastAPI is running.");
+      }
+    }
+
+    document.getElementById("paperForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const titleVal = document.getElementById("title").value.trim();
+      const authorVal = document.getElementById("author").value.trim();
+
+      if (!titleVal || !authorVal) {
+        return alert("Please enter both Paper Title and Author.");
+      }
+
+      const payload = {
+        title: titleVal,
+        author: authorVal,
+        abstract: document.getElementById("abstract").value,
+        introduction: document.getElementById("introduction").value,
+        literature_review: document.getElementById("literature_review").value,
+        methodology: document.getElementById("methodology").value,
+        results: document.getElementById("results").value,
+        conclusion: document.getElementById("conclusion").value,
+        references: document.getElementById("references").value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/paper`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        const card = document.getElementById("previewCard");
+        const content = document.getElementById("previewContent");
+        card.style.display = "block";
+
+        let incompleteBanner = "";
+        if (data.empty_sections && data.empty_sections.length) {
+          incompleteBanner = `<p class="no-print" style="color:#b45309;"><strong>Incomplete Sections:</strong> ${data.empty_sections.join(", ")}</p>`;
+        }
+
+        let sectionsHtml = "";
+        for (const [k, v] of Object.entries(data.sections || {})) {
+          if (v) {
+            sectionsHtml += `<div class="paper-section-heading">${k}</div><p class="paper-section-body">${v}</p>`;
+          }
+        }
+
+        content.innerHTML = `
+          ${incompleteBanner}
+          <div class="paper-sheet">
+            <div class="paper-header">
+              <div class="paper-title">${data.title}</div>
+              <div class="paper-author">${data.author}</div>
+            </div>
+            ${sectionsHtml}
+          </div>
+        `;
+        card.scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        alert("Unable to connect to the backend server. Ensure FastAPI is running.");
+      }
+    });
+  </script>
+</body>
+</html>
